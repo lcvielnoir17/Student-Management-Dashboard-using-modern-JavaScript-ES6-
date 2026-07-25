@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Records — Registrar Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1 class="topbar-title">Student Records</h1>
+      <span class="topbar-count" id="totalCount">0 students</span>
+    </div>
+  </header>
+
+  <main class="rail">
+
+    <section class="rail-controls" aria-label="Search and add records">
+      <div class="search-box">
+        <label for="searchInput" class="sr-only">Search students</label>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search by name, ID, or course…"
+          autocomplete="off"
+        />
+        <span class="search-count" id="searchCount"></span>
+      </div>
+      <button type="button" class="btn btn-new" id="newRecordBtn">
+        <span class="btn-plus">+</span> New Record
+      </button>
+    </section>
+
+    <!-- Add / Edit form panel -->
+    <section class="form-panel" id="formPanel" hidden>
+      <form id="studentForm" novalidate>
+        <input type="hidden" id="studentId" />
+
+        <h2 class="form-heading" id="formHeading">New Student Record</h2>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="firstName">First name</label>
+            <input type="text" id="firstName" required />
+          </div>
+          <div class="field">
+            <label for="lastName">Last name</label>
+            <input type="text" id="lastName" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" required />
+          </div>
+          <div class="field">
+            <label for="course">Course</label>
+            <input type="text" id="course" placeholder="e.g. BS Computer Science" required />
+          </div>
+          <div class="field">
+            <label for="yearLevel">Year level</label>
+            <select id="yearLevel" required>
+              <option value="">Select…</option>
+              <option value="1">1st Year</option>
+              <option value="2">2nd Year</option>
+              <option value="3">3rd Year</option>
+              <option value="4">4th Year</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="grade">Grade average</label>
+            <input type="number" id="grade" min="0" max="100" step="0.1" required />
+          </div>
+          <div class="field">
+            <label for="status">Status</label>
+            <select id="status" required>
+              <option value="active">Active</option>
+              <option value="honor">Honor Roll</option>
+              <option value="probation">Probation</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="form-error" id="formError" role="alert" hidden></p>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-save" id="saveBtn">Save Record</button>
+        </div>
+      </form>
+    </section>
+
+    <section aria-label="Student records">
+      <div class="card-grid" id="cardGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>
+        No records match your search. Try a different name, ID, or course.
+      </p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
